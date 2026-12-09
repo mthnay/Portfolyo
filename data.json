@@ -39,7 +39,7 @@
       "title": "4Bir4Bir",
       "tag": "Çekim + Kurgu",
       "note": "2026 sezonu · tüm menajer içerikleri",
-      "color": "#ff2d3d",
+      "color": "#3aa8ff",
       "visible": true,
       "fields": {},
       "youtube": [
@@ -49,7 +49,12 @@
         "3gtzgTVfc2I",
         "BTMvkitgPr0",
         "ywTt32eO1WE",
-        "9xVsWwXIo-c"
+        "9xVsWwXIo-c",
+        "e6n8-kR9agE",
+        "AkNVAJNKd9Q",
+        "pX5rFzR0Q68",
+        "8whIxUiWfQo",
+        "-bmwdZxzK4E"
       ],
       "reels": [
         "DW6ZT5zilCw",
@@ -71,7 +76,9 @@
         "DeOdUk0qF5x",
         "DeHuFDOqV33",
         "DcOTWMFI3Dc",
-        "DeUooMoKPxs"
+        "DeUooMoKPxs",
+        "DgX4664u1S_",
+        "Del6qmKqWHL"
       ],
       "logo": "logos/4bir4bir.png",
       "logoFit": "cover"
@@ -106,7 +113,7 @@
       "title": "CEV European Volleyball",
       "tag": "Çekim + Kurgu",
       "note": "",
-      "color": "#3aa8ff",
+      "color": "#2dffc4",
       "visible": true,
       "fields": {},
       "youtube": [],
@@ -122,7 +129,12 @@
         "DcnfKRuIG2r",
         "DcdC6mKIfDS",
         "DcQ5c_toOkO",
-        "DcRb5UdIZ1t"
+        "DcRb5UdIZ1t",
+        "DguP5I-tG-8",
+        "DgsxeQDxFCf",
+        "Deo9HD7xh5x",
+        "Deohvh1xtf_",
+        "Dem6x0zqj1F"
       ],
       "logo": "logos/cev.png",
       "logoFit": "contain"
@@ -132,7 +144,7 @@
       "title": "Diabolica",
       "tag": "Çekim + Kurgu",
       "note": "",
-      "color": "#ff7a1a",
+      "color": "#ff2d3d",
       "visible": true,
       "fields": {},
       "youtube": [
@@ -148,7 +160,12 @@
         "DXj1byXDcC5",
         "DXPShYHDW_o",
         "DV8g0M_jVZo",
-        "DPsv2n3igpJ"
+        "DPsv2n3igpJ",
+        "DgpmvBNoj6y",
+        "DgaJchCNVL_",
+        "DfrzIm_tJAI",
+        "DejnIFBtg2F",
+        "DdevTAutE0x"
       ],
       "logo": "logos/diabolica.png",
       "logoFit": "contain"
@@ -167,13 +184,27 @@
         "IA-AHVsarrs",
         "gXGB8uNpIb4",
         "9Oj_YpQ-p50",
-        "WL9a2wkc9nE"
+        "WL9a2wkc9nE",
+        "G0xglrfOl_k",
+        "sEfwfqMKfdQ",
+        "mGhW5vhnG48"
       ],
       "reels": [
         "DXgkUQsAAo2",
         "DUsh7XWghqv",
         "DUs8upqAnvZ",
-        "DQhioqlAt-0"
+        "DQhioqlAt-0",
+        "DgiCwe6C75i",
+        "DgDiAUUgnGS",
+        "DfxIBeVgrBy",
+        "DeuG3gWiq3J",
+        "Dems8UnCsGR",
+        "DeWNPEUi47E",
+        "DeOWOu1gWnd",
+        "Dc8KsvcgmLW",
+        "Dc09ghjA-6v",
+        "DXjUHgNgi3h",
+        "DW6ZRRyAvqa"
       ],
       "logo": "logos/oyunu-degistir.png",
       "logoFit": "cover"
@@ -183,7 +214,7 @@
       "title": "Basket House",
       "tag": "Çekim + Kurgu",
       "note": "",
-      "color": "#ffb800",
+      "color": "#ff2d3d",
       "visible": true,
       "fields": {},
       "youtube": [],
@@ -201,7 +232,7 @@
       "title": "Skordan Bağımsız",
       "tag": "Kurgu + Yapay Zeka",
       "note": "",
-      "color": "#2dffc4",
+      "color": "#f1efe9",
       "visible": true,
       "fields": {},
       "youtube": [],
@@ -210,64 +241,36 @@
         "Da-ljCBqDIl",
         "DZviEsHKBQ3",
         "DYITTyKKNZ-",
-        "DUiWrkCipDn"
+        "DUiWrkCipDn",
+        "DgS69UVOjZJ",
+        "DgIykiMK1To",
+        "DfjlMt1KKbT",
+        "DdKEphJKHe4",
+        "Db5cc1tKA2s"
       ],
       "logo": "logos/skordan-bagimsiz.png",
       "logoFit": "cover"
-    }
-  ],
-  "showreel": {
-    "enabled": true,
-    "title": "SHOWREEL",
-    "clips": [
-      {
-        "id": "dsoUOjMFDdk",
-        "start": 60,
-        "dur": 4,
-        "brand": "4bir4bir"
-      },
-      {
-        "id": "OlyfQFlVIjk",
-        "start": 30,
-        "dur": 4,
-        "brand": "diabolica"
-      },
-      {
-        "id": "zNhevNxbUAM",
-        "start": 30,
-        "dur": 4,
-        "brand": "oyunu-degistir"
-      },
-      {
-        "id": "2FXYdyMjDM4",
-        "start": 40,
-        "dur": 4,
-        "brand": "4bir4bir"
-      },
-      {
-        "id": "k3woAKSIraM",
-        "start": 45,
-        "dur": 4,
-        "brand": "diabolica"
-      },
-      {
-        "id": "IA-AHVsarrs",
-        "start": 40,
-        "dur": 4,
-        "brand": "oyunu-degistir"
-      },
-      {
-        "id": "3gtzgTVfc2I",
-        "start": 50,
-        "dur": 4,
-        "brand": "4bir4bir"
-      },
-      {
-        "id": "blLb2KxGjgU",
-        "start": 35,
-        "dur": 4,
-        "brand": "diabolica"
-      }
-    ]
-  }
-}
+    },
+    {
+      "key": "voleybol-plus",
+      "title": "voleybol plus",
+      "tag": "Çekim + Kurgu",
+      "note": "",
+      "color": "#ff4fd8",
+      "visible": true,
+      "fields": {},
+      "youtube": [
+        "CPLdYZkxzkY",
+        "kupojuYasJo"
+      ],
+      "reels": [
+        "DeRRDjfNYUU",
+        "DgcorSpNLvw",
+        "DfzPSFvNt8T",
+        "DfwbUwZN4lG",
+        "Dfj3OY1tR8x",
+        "DeryjVhIR9B",
+        "DeuXZjYyHRR",
+        "Deb4ZLnNpzh"
+      ],
+      "l
