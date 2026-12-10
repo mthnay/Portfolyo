@@ -272,5 +272,61 @@
         "DeryjVhIR9B",
         "DeuXZjYyHRR",
         "Deb4ZLnNpzh"
-      ],
-      
+      ]
+    }
+  ],
+  "showreel": {
+    "enabled": true,
+    "title": "SHOWREEL",
+    "clips": [
+      {
+        "id": "dsoUOjMFDdk",
+        "start": 60,
+        "dur": 4,
+        "brand": "4bir4bir"
+      },
+      {
+        "id": "OlyfQFlVIjk",
+        "start": 30,
+        "dur": 4,
+        "brand": "diabolica"
+      },
+      {
+        "id": "zNhevNxbUAM",
+        "start": 30,
+        "dur": 4,
+        "brand": "oyunu-degistir"
+      },
+      {
+        "id": "2FXYdyMjDM4",
+        "start": 40,
+        "dur": 4,
+        "brand": "4bir4bir"
+      },
+      {
+        "id": "k3woAKSIraM",
+        "start": 45,
+        "dur": 4,
+        "brand": "diabolica"
+      },
+      {
+        "id": "IA-AHVsarrs",
+        "start": 40,
+        "dur": 4,
+        "brand": "oyunu-degistir"
+      },
+      {
+        "id": "3gtzgTVfc2I",
+        "start": 50,
+        "dur": 4,
+        "brand": "4bir4bir"
+      },
+      {
+        "id": "blLb2KxGjgU",
+        "start": 35,
+        "dur": 4,
+        "brand": "diabolica"
+      }
+    ]
+  }
+}
