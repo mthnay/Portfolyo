@@ -158,15 +158,59 @@
   }
 
   /* ---------- Drag & drop reorder ---------- */
+  // Pointer olaylarıyla çalışır (HTML5 sürükle-bırak Safari'de ve bazı durumlarda güvenilir değil).
+  // Form alanları, butonlar ve linkler sürüklemeyi başlatmaz; 6px'den kısa hareket normal tıklama sayılır.
   function sortable(container, sel, onMove) {
-    let from = null;
-    $$(sel, container).forEach((el, i) => {
-      el.addEventListener("dragstart", (e) => { from = i; el.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; });
-      el.addEventListener("dragend", () => { el.classList.remove("dragging"); $$(".drag-over", container).forEach((x) => x.classList.remove("drag-over")); });
-      el.addEventListener("dragover", (e) => { e.preventDefault(); el.classList.add("drag-over"); });
-      el.addEventListener("dragleave", () => el.classList.remove("drag-over"));
-      el.addEventListener("drop", (e) => { e.preventDefault(); if (from !== null && from !== i) onMove(from, i); from = null; });
-    });
+    const items = $$(sel, container);
+    items.forEach((el) => el.removeAttribute("draggable"));
+    if (container._sortDown) container.removeEventListener("pointerdown", container._sortDown);
+    container._sortDown = (e) => {
+      if (e.button !== 0) return;
+      const el = e.target.closest(sel);
+      if (!el || !items.includes(el) || e.target.closest("input,textarea,select,button,a,label,[contenteditable]")) return;
+      const from = items.indexOf(el), sx = e.clientX, sy = e.clientY;
+      let active = false, over = null;
+      const mv = (ev) => {
+        if (!active) {
+          if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+          active = true; el.classList.add("dragging"); document.body.classList.add("is-sorting");
+        }
+        ev.preventDefault();
+        const t = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(sel);
+        const next = t && t !== el && items.includes(t) ? t : null;
+        if (next !== over) { over?.classList.remove("drag-over"); over = next; over?.classList.add("drag-over"); }
+      };
+      const up = () => {
+        removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
+        el.classList.remove("dragging"); over?.classList.remove("drag-over"); document.body.classList.remove("is-sorting");
+        if (!active) return;
+        const eat = (c) => { c.stopPropagation(); c.preventDefault(); };
+        addEventListener("click", eat, { capture: true, once: true });
+        setTimeout(() => removeEventListener("click", eat, { capture: true }), 0);
+        if (over) onMove(from, items.indexOf(over));
+      };
+      addEventListener("pointermove", mv, { passive: false });
+      addEventListener("pointerup", up);
+      addEventListener("pointercancel", up);
+    };
+    container.addEventListener("pointerdown", container._sortDown);
+  }
+  // Kapak dosyası yoksa (ör. webden yeni eklenen reel) Instagram embed'i kırpılmış önizleme olarak gösterilir.
+  // Embed düzeni: 54px başlık + 4:5 medya kutusu; dikey video kutunun içinde ortalı durur.
+  function reelCover(img) {
+    const fallback = () => {
+      const box = img.parentElement, item = box.closest(".item");
+      if (!box || box.querySelector("iframe")) return;
+      const W = box.clientWidth, H = box.clientHeight, r = 16 / 9;
+      const vw = Math.max(W, H / r), vh = vw * r, wi = (vw * r) / 1.25;
+      const f = document.createElement("iframe");
+      f.src = `https://www.instagram.com/reel/${item.dataset.reel}/embed/`;
+      f.loading = "lazy"; f.tabIndex = -1; f.setAttribute("scrolling", "no");
+      Object.assign(f.style, { width: `${wi}px`, height: `${54 + vh + 2}px`, left: `${(W - wi) / 2}px`, top: `${(H - vh) / 2 - 54}px` });
+      img.replaceWith(f);
+    };
+    if (img.complete && !img.naturalWidth) fallback();
+    else img.addEventListener("error", fallback, { once: true });
   }
   const move = (arr, from, to) => arr.splice(to, 0, arr.splice(from, 1)[0]);
 
@@ -352,10 +396,11 @@
         <div class="card__head"><h2>Instagram reel'leri <small>${b.reels.length}</small></h2></div>
         <div class="adder"><textarea id="reelIn" placeholder="Instagram reel linklerini yapıştırın (birden fazla olabilir)"></textarea><button class="btn btn--primary" id="reelAdd">Ekle</button></div>
         ${b.reels.length ? `<div class="media media--reel" id="reelList">${b.reels.map((id, i) => `
-          <div class="item item--reel" draggable="true">
+          <div class="item item--reel" draggable="true" data-reel="${esc(id)}">
+            <div class="cv"><img src="/covers/${esc(id)}.jpg" alt="" loading="lazy" decoding="async" draggable="false"></div>
             <button class="x" data-del-reel="${i}" title="Kaldır">✕</button>
             <span class="no">${String(i + 1).padStart(2, "0")}</span>
-            <div><div class="id">${esc(id)}</div><a class="ig" href="https://www.instagram.com/reel/${esc(id)}/" target="_blank">Instagram'da aç ↗</a></div>
+            <div><div class="id">${esc(id)}</div><a class="ig" href="https://www.instagram.com/reel/${esc(id)}/" target="_blank" draggable="false">Instagram'da aç ↗</a></div>
           </div>`).join("")}</div>` : `<div class="empty">Henüz reel yok.</div>`}
       </div>
 
@@ -418,6 +463,7 @@
     $$("[data-del-reel]", v).forEach((x) => x.addEventListener("click", (e) => { e.stopPropagation(); b.reels.splice(+x.dataset.delReel, 1); setDirty(); renderSide(); render(); }));
     if ($("#ytList")) sortable($("#ytList"), ".item", (f, t) => { move(b.youtube, f, t); setDirty(); render(); });
     if ($("#reelList")) sortable($("#reelList"), ".item", (f, t) => { move(b.reels, f, t); setDirty(); render(); });
+    $$("#reelList .cv img", v).forEach(reelCover);
 
     $("#delBrand").onclick = async () => {
       if (!(await confirmBox(`"${b.title}" markası ve ${b.youtube.length + b.reels.length} videosu silinsin mi?`))) return;
