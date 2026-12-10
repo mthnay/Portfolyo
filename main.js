@@ -271,6 +271,34 @@
   // contact
   gsap.from(".contact__title .char", { yPercent: 120, stagger: 0.04, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".contact", start: "top 60%" } });
 
+  /* ---------- Reel kırpma ---------- */
+  // Instagram embed düzeni: 54px başlık, altında 4:5 medya kutusu (video içinde
+  // "contain"), sonra alt bilgi. Videonun kendisi kutuyu tam dolduracak şekilde
+  // iframe piksel olarak boyutlanır; başlık ve alt bilgi taşma ile gizlenir.
+  // r = videonun yükseklik/genişlik oranı (kapak görselinden okunur).
+  const IG_HEAD = 54, IG_BOX = 1.25;
+  const fitReel = (box, f, r = 16 / 9) => {
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return;
+    const vw = Math.max(W, H / r), vh = vw * r;            // videonun "cover" boyutu
+    const wi = (vw * Math.max(r, IG_BOX)) / IG_BOX;        // gereken iframe genişliği
+    Object.assign(f.style, {
+      width: `${wi}px`, height: `${IG_HEAD + vh + 2}px`,
+      left: `${(W - wi) / 2}px`, top: `${(H - vh) / 2 - IG_HEAD}px`,
+    });
+  };
+  // Kapak (lazy) henüz yüklenmediyse ayrıca yükler; oran gelince cb çağrılır
+  const ratioOf = (ph, cb) => {
+    const img = ph && $(".phone__cover", ph);
+    if (img?.naturalWidth) return img.naturalHeight / img.naturalWidth;
+    if (ph && cb) {
+      const im = new Image();
+      im.onload = () => im.naturalWidth && cb(im.naturalHeight / im.naturalWidth);
+      im.src = `covers/${ph.dataset.reel}.jpg`;
+    }
+    return 16 / 9;
+  };
+
   /* ---------- Lazy-load reel previews ---------- */
   // Embeds are heavy (each one is a full Instagram page). Only keep the ones
   // near the viewport alive, load them one at a time, and tear them down
@@ -292,6 +320,7 @@
       f.onload = () => { ph.classList.add("is-loaded"); done(); };
       setTimeout(() => { if (!ph.classList.contains("is-loaded")) done(); }, 6000);
       $(".phone__screen", ph).append(f);
+      fitReel($(".phone__screen", ph), f);
     }
   };
   const unload = (ph) => {
@@ -321,8 +350,22 @@
 
   /* ---------- Modal ---------- */
   const modal = $("#modal"), body = $("#modalBody");
+  let reelRatio = 0;
+  const sizeReel = () => {
+    if (!reelRatio) return;
+    const r = reelRatio;
+    const H = Math.min(innerHeight * 0.94, innerWidth * 0.96 * r);
+    body.style.height = `${H}px`;
+    body.style.width = `${H / r}px`;
+    const f = $("iframe", body);
+    if (f) fitReel(body, f, r);
+  };
+  addEventListener("resize", sizeReel);
   const open = (html, wide, reel) => {
     body.innerHTML = html;
+    reelRatio = reel || 0;
+    body.style.width = body.style.height = "";
+    sizeReel();
     body.classList.toggle("is-wide", !!wide);
     body.classList.toggle("is-reel", !!reel);
     modal.classList.add("is-open");
@@ -331,7 +374,7 @@
     gsap.fromTo(body, { scale: 0.85, y: 40 }, { scale: 1, y: 0, duration: 0.6, ease: "expo.out" });
   };
   const close = () => {
-    gsap.to(modal, { opacity: 0, duration: 0.3, onComplete: () => { modal.classList.remove("is-open"); body.innerHTML = ""; } });
+    gsap.to(modal, { opacity: 0, duration: 0.3, onComplete: () => { modal.classList.remove("is-open"); body.innerHTML = ""; reelRatio = 0; } });
     lenis.start();
   };
   $("#modalClose").onclick = close;
@@ -346,7 +389,9 @@
       return;
     }
     const ph = e.target.closest(".phone");
-    if (ph) return open(`<iframe src="https://www.instagram.com/reel/${ph.dataset.reel}/embed/" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe>`, false, true);
+    if (ph) return open(`<iframe src="https://www.instagram.com/reel/${ph.dataset.reel}/embed/" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe>`, false, ratioOf(ph, (r) => {
+      if (reelRatio && $("iframe", body)?.src.includes(ph.dataset.reel)) { reelRatio = r; sizeReel(); }
+    }));
     const yt = e.target.closest("[data-yt]");
     if (yt) {
       const m = yt.dataset.yt.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);
